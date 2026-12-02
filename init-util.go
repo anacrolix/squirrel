@@ -38,7 +38,7 @@ func setSynchronous(conn sqliteConn, syncInt int) (err error) {
 		return errors.New("synchronous setting query didn't return anything")
 	}
 	if actual != syncInt {
-		return fmt.Errorf("set synchronous %q, got %q", syncInt, actual)
+		return fmt.Errorf("set synchronous %d, got %d", syncInt, actual)
 	}
 	return nil
 }
