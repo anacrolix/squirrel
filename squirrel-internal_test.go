@@ -70,9 +70,9 @@ func TestSeekingBlobBtree(t *testing.T) {
 	it := blobs.Iterator()
 	it.SeekGE(valueKey{1, 1})
 	it.Prev()
-	qt.Assert(t, qt.Equals(it.Cur(), valueKey{1, 0}))
+	qt.Assert(t, qt.Equals(it.Key(), valueKey{1, 0}))
 	it.SeekGE(valueKey{1, 2})
 	qt.Check(t, qt.IsFalse(it.Valid()))
 	it.Last()
-	qt.Assert(t, qt.Equals(it.Cur(), valueKey{1, 1}))
+	qt.Assert(t, qt.Equals(it.Key(), valueKey{1, 1}))
 }

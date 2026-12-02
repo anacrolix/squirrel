@@ -19,7 +19,7 @@ type sqliteConn = *sqlite.Conn
 
 type connStruct struct {
 	sqliteConn  sqliteConn
-	blobs       btree.Map[valueKey, *sqlite.Blob]
+	blobs       *btree.Map[valueKey, *sqlite.Blob]
 	maxBlobSize maxBlobSizeType
 	logger      log.Logger
 }
@@ -300,10 +300,10 @@ func (conn conn) iterBlobs(
 	// the database. Once the statement begins, we check into the cache before creating new blobs,
 	// but keep the statement running.
 	more := true
-	for it.Valid() && it.Cur().keyId == valueId {
-		blobEnd := it.Cur().offset + it.Value().Size()
+	for it.Valid() && it.Key().keyId == valueId {
+		blobEnd := it.Key().offset + it.Value().Size()
 		if blobEnd > startOffset {
-			more, err = iter(it.Cur().offset, it.Value())
+			more, err = iter(it.Key().offset, it.Value())
 			if err != nil || !more {
 				return
 			}
@@ -459,7 +459,7 @@ func (conn conn) closeBlobs() {
 		it.Value().Close()
 		it.Next()
 	}
-	conn.blobs.Reset()
+	conn.blobs.Clear()
 }
 
 func (conn conn) forgetBlobsForKeyId(keyId rowid) (err error) {
@@ -469,11 +469,11 @@ func (conn conn) forgetBlobsForKeyId(keyId rowid) (err error) {
 			keyId:  keyId,
 			offset: 0,
 		})
-		if !it.Valid() || it.Cur().keyId != keyId {
+		if !it.Valid() || it.Key().keyId != keyId {
 			break
 		}
 		err = errors.Join(err, it.Value().Close())
-		conn.blobs.Delete(it.Cur())
+		conn.blobs.Delete(it.Key())
 	}
 	return
 }

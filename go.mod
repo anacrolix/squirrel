@@ -1,9 +1,9 @@
 module github.com/anacrolix/squirrel
 
-go 1.20
+go 1.26.0
 
 require (
-	github.com/ajwerner/btree v0.0.0-20211221152037-f427b3e689c0
+	github.com/ajwerner/btree v0.3.0
 	github.com/alexflint/go-arg v1.4.3
 	github.com/anacrolix/envpprof v1.3.0
 	github.com/anacrolix/generics v0.0.0-20230816105729-c755655aee45

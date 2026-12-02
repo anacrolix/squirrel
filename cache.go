@@ -92,8 +92,8 @@ func initConn(conn conn, opts NewCacheOpts) (err error) {
 	return
 }
 
-func makeBlobCache() btree.Map[valueKey, *sqlite.Blob] {
-	return btree.MakeMap[valueKey, *sqlite.Blob](func(l, r valueKey) int {
+func makeBlobCache() *btree.Map[valueKey, *sqlite.Blob] {
+	return btree.New[valueKey, *sqlite.Blob](func(l, r valueKey) int {
 		if l.keyId != r.keyId {
 			if l.keyId < r.keyId {
 				return -1
